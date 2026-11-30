@@ -4,7 +4,7 @@ title: Wickra Darwin — evolutionary strategy search
 titleTemplate: false
 
 hero:
-  name: "Wickra Darwin"
+  name: "Wickra Darwin "
   text: "AlphaZero for trading strategies."
   tagline: "Evolutionary strategy search at millions of backtests per second — mutate and cross JSON strategy specs to brute-force alpha across the indicator space. The search is data, not code — deterministic and byte-identical across ten languages."
   image:
@@ -152,6 +152,11 @@ Wickra Darwin is part of the [Wickra](https://wickra.org) ecosystem. Every
 candidate is scored by [`wickra-backtest`](https://github.com/wickra-lib/wickra-backtest)
 over the 495 indicators its registry resolves from [`wickra-core`](https://github.com/wickra-lib/wickra),
 so an evolved strategy sees exactly the same numbers a live chart would.
+
+The core itself ships more indicators than the registry carries: the registry
+takes every indicator a strategy can read as a number on each bar, and leaves
+out the few whose output is a table or optional (time-of-day profiles, the
+footprint, Ichimoku, Williams fractals), which `wickra-core` serves directly.
 
 > Wickra Darwin is a software library, not a trading system, and comes with no
 > warranty — an evolved strategy is not financial advice. Use at your own risk.
