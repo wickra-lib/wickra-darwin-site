@@ -13,3 +13,22 @@ Wickra Darwin evolves the same StrategySpec that wickra-backtest runs — mutati
 ## Ecosystem
 - [Wickra](https://wickra.org): The core streaming-indicator library the ecosystem is built on.
 - [Docs](https://docs.wickra.org): Documentation for the Wickra core.
+
+## Pages
+
+- [Demo](https://darwin.wickra.org/demo): the indicator core running in the browser.
+- [Benchmarks](https://darwin.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
+- [About](https://darwin.wickra.org/about): what it is, who it is for, how it is built.
+- [Wickra Darwin for Rust](https://darwin.wickra.org/api/rust): install line and a first example.
+- [Wickra Darwin for Python](https://darwin.wickra.org/api/python): install line and a first example.
+- [Wickra Darwin for Node.js](https://darwin.wickra.org/api/node): install line and a first example.
+- [Wickra Darwin for WebAssembly](https://darwin.wickra.org/api/wasm): install line and a first example.
+- [Wickra Darwin for C and C++](https://darwin.wickra.org/api/c): install line and a first example.
+- [Wickra Darwin for C#](https://darwin.wickra.org/api/csharp): install line and a first example.
+- [Wickra Darwin for Go](https://darwin.wickra.org/api/go): install line and a first example.
+- [Wickra Darwin for Java](https://darwin.wickra.org/api/java): install line and a first example.
+- [Wickra Darwin for R](https://darwin.wickra.org/api/r): install line and a first example.
+
+## Ecosystem
+
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library, its documentation and all products built on it.
