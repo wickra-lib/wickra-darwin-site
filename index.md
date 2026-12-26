@@ -35,7 +35,7 @@ features:
     details: "The search space ranges over the 495 indicators the backtest registry resolves and their parameter ranges, so evolution explores real strategies, not toy signals."
   - icon: 🌐
     title: Ten languages, one search
-    details: "The core is a JSON-over-C-ABI data API (Darwin::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language runs the same evolution."
+    details: "An evolution is two JSON commands, set_spec and evolve; best returns the leader. Each of the ten bindings hands them to the one Darwin::command_json in the Rust core."
   - icon: 🎲
     title: Seeded and reproducible
     details: "A fixed portable PRNG drives mutation and crossover, so a given seed produces the byte-identical report — the same winners, the same fitness, every run and every platform."
@@ -142,8 +142,8 @@ a C ABI for C, C++, C#, Go, Java and R.
 
 ## Run it from any language
 
-Construct a `Darwin` from the JSON spec, then drive it with
-`command(json) -> json`. A given seed produces the same ranked survivors in every
+A `Darwin` handle keeps the evolution spec; the `evolve` command brings the candle data
+and answers with the ranked survivors. The seed in the spec fixes them, whatever the
 binding.
 
 <InstallTabs :tabs="snippetTabs" />
@@ -155,10 +155,8 @@ candidate is scored by [`wickra-backtest`](https://github.com/wickra-lib/wickra-
 over the 495 indicators its registry resolves from [`wickra-core`](https://github.com/wickra-lib/wickra),
 so an evolved strategy sees exactly the same numbers a live chart would.
 
-The core itself ships more indicators than the registry carries: the registry
-takes every indicator a strategy can read as a number on each bar, and leaves
-out the few whose output is a table or optional (time-of-day profiles, the
-footprint, Ichimoku, Williams fractals), which `wickra-core` serves directly.
+A few core indicators have no gene of their own —
+[why the registry leaves them out](https://backtest.wickra.org/#what-the-indicator-registry-carries).
 
-> Wickra Darwin is a software library, not a trading system, and comes with no
-> warranty — an evolved strategy is not financial advice. Use at your own risk.
+> A strategy that won the search fitted the past best; that is all a fitness score says.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

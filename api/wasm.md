@@ -26,7 +26,7 @@ console.log(report.best[0].fitness)
 ```
 
 The same seed yields a report byte-identical to the native build. See the
-[live demo](/demo) for the Wickra core running in your browser.
+[live demo](https://live.wickra.org) for the Wickra core running in your browser.
 
 ## More
 

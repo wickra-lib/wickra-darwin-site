@@ -10,8 +10,7 @@ given seed, returns a byte-for-byte identical report.
 
 - **The genome is data.** A population of `StrategySpec` genomes — the same spec
   `wickra-backtest` runs — is evolved with genetic operators (mutation + crossover
-  across the indicator search space). Because it is data, it crosses the C ABI and
-  WASM unchanged.
+  across the indicator search space).
 - **Millions of backtests per second.** Each candidate is scored by the O(1)-per-tick
   engine, so the loop sustains a very high backtests-per-second rate — orders of
   magnitude faster than pandas-based tooling. "AlphaZero for trading strategies."
@@ -30,13 +29,13 @@ C#, Go, Java and R. The spec is portable JSON, so the same evolution runs anywhe
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free
-for any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-darwin).
+The search core, the `wickra-darwin` command line and the bindings are developed in
+[wickra-lib/wickra-darwin](https://github.com/wickra-lib/wickra-darwin). License:
+[MIT](https://github.com/wickra-lib/wickra-darwin/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-darwin/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Darwin is a software library, **not** a trading system, and is provided
-**as-is with no warranty**. An evolved strategy is a search result over historical
-data, not financial advice, and past fitness does not predict future returns. Use
-it at your own risk.
+An evolved strategy is a search result over historical data, not financial advice,
+and past fitness does not predict future returns.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
