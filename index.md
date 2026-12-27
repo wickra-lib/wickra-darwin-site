@@ -6,7 +6,7 @@ titleTemplate: false
 hero:
   name: "Wickra Darwin "
   text: "AlphaZero for trading strategies."
-  tagline: "Evolutionary strategy search at millions of backtests per second — mutate and cross JSON strategy specs to brute-force alpha across the indicator space. The search is data, not code — deterministic and byte-identical across ten languages."
+  tagline: "Evolutionary strategy search at hundreds of thousands of backtests per second — mutate and cross JSON strategy specs to brute-force alpha across the indicator space. The search is data, not code — deterministic and byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Darwin
@@ -28,8 +28,8 @@ features:
     title: The genome is JSON
     details: A population of StrategySpec genomes — the same spec wickra-backtest runs — is evolved with genetic operators, mutation and crossover, over the indicator search space. Because the genome is data, the exact same search crosses the C ABI and WASM unchanged.
   - icon: ⚡
-    title: Millions of backtests per second
-    details: "Each candidate is scored by the O(1)-per-tick wickra-backtest engine, so the evolutionary loop sustains a very high backtests-per-second rate — orders of magnitude faster than pandas-based tooling."
+    title: Up to 448 000 backtests per second
+    details: "Each candidate is scored by the O(1)-per-tick wickra-backtest engine. Measured: about 122 000 backtests a second for 16 genomes on 3 symbols, about 448 000 for 256 genomes on 10."
   - icon: 📈
     title: The whole indicator space
     details: "The search space ranges over the 495 indicators the backtest registry resolves and their parameter ranges, so evolution explores real strategies, not toy signals."

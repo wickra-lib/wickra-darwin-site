@@ -2,7 +2,7 @@
 
 Wickra Darwin evolves trading strategies with a genetic search — mutating and
 crossing JSON strategy specs, scoring each candidate with the Wickra backtest
-engine at millions of backtests per second. An evolution is a JSON document —
+engine at hundreds of thousands of backtests per second. An evolution is a JSON document —
 **data, not code** — so the search runs in every one of ten languages and, for a
 given seed, returns a byte-for-byte identical report.
 
@@ -11,9 +11,9 @@ given seed, returns a byte-for-byte identical report.
 - **The genome is data.** A population of `StrategySpec` genomes — the same spec
   `wickra-backtest` runs — is evolved with genetic operators (mutation + crossover
   across the indicator search space).
-- **Millions of backtests per second.** Each candidate is scored by the O(1)-per-tick
-  engine, so the loop sustains a very high backtests-per-second rate — orders of
-  magnitude faster than pandas-based tooling. "AlphaZero for trading strategies."
+- **122 000 to 448 000 backtests per second.** Each candidate is scored by the
+  O(1)-per-tick engine; the rate grows with the population and the number of symbols, as
+  the [benchmarks](/benchmarks) show. "AlphaZero for trading strategies."
 - **The whole indicator space.** The search ranges over the 495 indicators the
   backtest registry resolves and their parameter ranges — real strategies, not toy signals.
 - **Seeded and reproducible.** A fixed portable PRNG drives mutation and crossover,

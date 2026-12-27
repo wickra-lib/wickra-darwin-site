@@ -31,7 +31,7 @@ const structuredData = {
       operatingSystem: 'Windows, macOS, Linux, WebAssembly',
       programmingLanguage: ['Rust', 'Python', 'JavaScript', 'WebAssembly', 'C', 'C++', 'C#', 'Go', 'Java', 'R'],
       description:
-        'Evolutionary strategy search at millions of backtests per second — mutate and cross JSON strategy specs across the 495-indicator space, in ten languages.',
+        'Evolutionary strategy search at up to 448 000 backtests per second — mutate and cross JSON strategy specs across the 495-indicator space, in ten languages.',
       license: 'https://github.com/wickra-lib/wickra-darwin#license',
       publisher: { '@id': 'https://darwin.wickra.org/#organization' },
     },
@@ -45,7 +45,7 @@ const SEO = productSite('https://darwin.wickra.org', 'Wickra Darwin')
 export default defineConfig({
   title: 'Wickra Darwin',
   description:
-    'Evolutionary strategy search at millions of backtests per second — mutate and cross JSON strategy specs across the 495-indicator space, in ten languages.',
+    'Evolutionary strategy search at up to 448 000 backtests per second — mutate and cross JSON strategy specs across the 495-indicator space, in ten languages.',
   lang: 'en-US',
   cleanUrls: true,
 
