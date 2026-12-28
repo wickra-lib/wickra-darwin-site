@@ -1,8 +1,8 @@
 # Wickra Darwin
 
-> Evolutionary strategy search at millions of backtests per second — mutate and cross JSON strategy specs to brute-force alpha across the 495-indicator space, byte-identical across ten languages for a given seed. A population of StrategySpec genomes is evolved with genetic operators (mutation + crossover) and each candidate is scored by the O(1)-per-tick wickra-backtest engine.
+> Evolutionary strategy search at hundreds of thousands of backtests per second — mutate and cross JSON strategy specs to brute-force alpha across the 495-indicator space, byte-identical across ten languages for a given seed. A population of StrategySpec genomes is evolved with genetic operators (mutation + crossover) and each candidate is scored by the O(1)-per-tick wickra-backtest engine.
 
-Wickra Darwin evolves the same StrategySpec that wickra-backtest runs — mutation and crossover over that JSON genome, scored by the O(1)-per-tick engine, so the search evaluates candidates orders of magnitude faster than pandas-based tooling. The core is reachable from Rust, Python, Node.js, WASM and — over a C ABI — C, C++, C#, Go, Java and R, plus a reference CLI. A fixed portable PRNG makes every run reproducible. Released under the MIT OR Apache-2.0 license.
+Wickra Darwin evolves the same StrategySpec that wickra-backtest runs — mutation and crossover over that JSON genome, scored by the O(1)-per-tick engine at about 122 000 to 448 000 backtests per second, measured. The core is reachable from Rust, Python, Node.js, WASM and — over a C ABI — C, C++, C#, Go, Java and R, plus a reference CLI. A fixed portable PRNG makes every run reproducible. Released under the MIT OR Apache-2.0 license.
 
 ## Source and packages
 - [GitHub](https://github.com/wickra-lib/wickra-darwin): Source, issues, and releases.
@@ -13,3 +13,21 @@ Wickra Darwin evolves the same StrategySpec that wickra-backtest runs — mutati
 ## Ecosystem
 - [Wickra](https://wickra.org): The core streaming-indicator library the ecosystem is built on.
 - [Docs](https://docs.wickra.org): Documentation for the Wickra core.
+
+## Pages
+
+- [Benchmarks](https://darwin.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
+- [About](https://darwin.wickra.org/about): what it is, who it is for, how it is built.
+- [Wickra Darwin for Rust](https://darwin.wickra.org/api/rust): install line and a first example.
+- [Wickra Darwin for Python](https://darwin.wickra.org/api/python): install line and a first example.
+- [Wickra Darwin for Node.js](https://darwin.wickra.org/api/node): install line and a first example.
+- [Wickra Darwin for WebAssembly](https://darwin.wickra.org/api/wasm): install line and a first example.
+- [Wickra Darwin for C and C++](https://darwin.wickra.org/api/c): install line and a first example.
+- [Wickra Darwin for C#](https://darwin.wickra.org/api/csharp): install line and a first example.
+- [Wickra Darwin for Go](https://darwin.wickra.org/api/go): install line and a first example.
+- [Wickra Darwin for Java](https://darwin.wickra.org/api/java): install line and a first example.
+- [Wickra Darwin for R](https://darwin.wickra.org/api/r): install line and a first example.
+
+## Ecosystem
+
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library, its documentation and all products built on it.

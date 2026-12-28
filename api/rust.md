@@ -4,21 +4,22 @@ The native crate. Run an evolution with `evolve`, or drive a `Darwin` handle wit
 the JSON command protocol every other binding uses.
 
 ```bash
-cargo add wickra-darwin
+cargo add wickra-darwin-core wickra-backtest
 ```
 
 ```rust
-use darwin_core::{evolve, EvolveSpec};
 use std::collections::BTreeMap;
+use wickra_backtest::Candle;
+use wickra_darwin_core::{evolve, EvolveSpec};
 
 let spec = EvolveSpec::from_json(SPEC).expect("valid spec");
 
-let mut data = BTreeMap::new();
+let mut data: BTreeMap<String, Vec<Candle>> = BTreeMap::new();
 // ... fill `data` with each symbol's candle history ...
 
-let report = evolve(&spec, &data).expect("evolve");
+let report = evolve(&data, &spec).expect("evolve");
 for ranked in &report.best {
-    println!("{}: {}", ranked.rank, ranked.fitness);
+    println!("{}: {}", ranked.fitness, ranked.spec);
 }
 ```
 

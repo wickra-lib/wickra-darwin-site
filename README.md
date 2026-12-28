@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://darwin.wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Darwin — evolutionary strategy search at millions of backtests per second, mutating and crossing JSON specs across the 495-indicator space" width="100%"></a>
+  <a href="https://darwin.wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Darwin — evolutionary strategy search at hundreds of thousands of backtests per second, mutating and crossing JSON specs across the 495-indicator space" width="100%"></a>
 </p>
 
 [![Built on Wickra](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-darwin-site/built-on.svg)](https://github.com/wickra-lib/wickra)
@@ -9,13 +9,13 @@
 
 ---
 
-Source for the Wickra Darwin site (**[darwin.wickra.org](https://darwin.wickra.org)**): hero, per-language API overviews, benchmarks and the in-browser indicator demo.
+Source for the Wickra Darwin site (**[darwin.wickra.org](https://darwin.wickra.org)**): hero, per-language API overviews and benchmarks.
 Built with [VitePress](https://vitepress.dev).
 
 The structure mirrors [webpage](https://github.com/wickra-lib/webpage)
 (wickra.org) and [wickra-docs](https://github.com/wickra-lib/wickra-docs)
 (docs.wickra.org): shared header, footer, theme, badge pipeline and workflows.
-**Wickra Darwin** — evolutionary strategy search at millions of backtests per second, mutating and crossing JSON specs across the 495-indicator space. The library itself is
+**Wickra Darwin** — evolutionary strategy search at hundreds of thousands of backtests per second, mutating and crossing JSON specs across the 495-indicator space. The library itself is
 [`wickra-lib/wickra-darwin`](https://github.com/wickra-lib/wickra-darwin); its README carries the install line and a quick start for every language.
 
 ## Develop
@@ -27,14 +27,9 @@ npm run build    # production build (also fails on dead internal links)
 npm run preview  # preview the production build
 ```
 
-The demo page loads the published [`wickra-wasm`](https://www.npmjs.com/package/wickra-wasm)
-bundle from npm — the indicator core the product is built on — so it runs the real
-indicators in the browser.
-
 ## What is kept current by workflow
 
 - **The released version** — the version menu in the nav, the Maven snippet on the landing page and the Java API page — is pulled hourly from [wickra-darwin's latest release](https://github.com/wickra-lib/wickra-darwin/releases/latest) by `sync-from-darwin.yml`.
-- **The demo's `wickra-wasm` bundle** follows the core's latest release, refreshed by the same workflow (package.json and the lockfile together).
 - **The status badges** in the footer are snapshots refreshed hourly by `refresh-badges.yml`; the SVGs in `public/badges/` are generated, not edited.
 
 Everything else — the copy, the API pages, the benchmark figures (from the repository's `BENCHMARKS.md`) — is edited here by hand.

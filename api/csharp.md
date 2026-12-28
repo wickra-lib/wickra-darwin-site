@@ -17,7 +17,10 @@ const string spec =
     "\"rules\":\"single_threshold\",\"max_conditions\":1},\"elitism\":1,\"top\":5}";
 
 using var darwin = new Darwin(spec);
-var report = darwin.Command("{\"cmd\":\"evolve\",\"data\":{ /* symbol -> candles */ }}");
+var report = darwin.Command("""
+{"cmd":"evolve","data":{"BTCUSDT":[
+  {"time":1700000000,"open":100,"high":101,"low":99,"close":100.5,"volume":10}]}}
+""");
 Console.WriteLine(report);
 ```
 

@@ -3,13 +3,7 @@ title: Benchmarks
 description: "The headline figure is backtests per second — the rate at which the evolution loop scores candidate specs through the wickra-backtest engine. One 'backtest' is one individual…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Darwin. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Darwin benchmarks
 
 The headline figure is **backtests per second** — the rate at which the evolution
 loop scores candidate specs through the `wickra-backtest` engine. One "backtest"
@@ -65,5 +59,3 @@ total bars processed, not by strategy or indicator complexity.
   [docs/DETERMINISM.md](https://github.com/wickra-lib/wickra-darwin/blob/main/docs/DETERMINISM.md)).
 - Re-bless these figures when the `wickra-backtest` engine is bumped, since engine
   changes move the per-tick cost.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-darwin/blob/main/BENCHMARKS.md), measured with the commands it names.

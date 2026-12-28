@@ -4,13 +4,12 @@ The WebAssembly build runs the same Rust core in the browser or any WASM runtime
 Construct a `Darwin` from a JSON spec and drive it with `command(json) -> json`.
 
 ```bash
-npm install wickra-darwin-wasm
+npm install wickra-darwin-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { Darwin } from 'wickra-darwin-wasm'
-
-await init() // fetches and instantiates the .wasm module
+import { Darwin } from 'wickra-darwin-wasm'
 
 const spec = JSON.stringify({
   seed: 1, population: 8, generations: 3,
@@ -26,7 +25,7 @@ console.log(report.best[0].fitness)
 ```
 
 The same seed yields a report byte-identical to the native build. See the
-[live demo](/demo) for the Wickra core running in your browser.
+[live demo](https://live.wickra.org) for the Wickra core running in your browser.
 
 ## More
 

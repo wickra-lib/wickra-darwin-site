@@ -1,6 +1,7 @@
 # Java
 
-The Java binding links the C ABI via a small JNI shim. Construct a `Darwin` from a
+The Java binding calls the C ABI through the Foreign Function & Memory API, so it
+needs JDK 22 or later. Construct a `Darwin` from a
 JSON spec and drive it with `command(json) -> json`.
 
 ```xml
@@ -22,7 +23,8 @@ String spec =
   + "\"rules\":\"single_threshold\",\"max_conditions\":1},\"elitism\":1,\"top\":5}";
 
 try (Darwin darwin = new Darwin(spec)) {
-    String report = darwin.command("{\"cmd\":\"evolve\",\"data\":{ /* symbol -> candles */ }}");
+    String report = darwin.command("{\"cmd\":\"evolve\",\"data\":{\"BTCUSDT\":["
+        + "{\"time\":1700000000,\"open\":100,\"high\":101,\"low\":99,\"close\":100.5,\"volume\":10}]}}");
     System.out.println(report);
 }
 ```

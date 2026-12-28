@@ -4,12 +4,14 @@ title: Wickra Darwin — evolutionary strategy search
 titleTemplate: false
 
 hero:
-  name: "Wickra Darwin"
+  name: "Wickra Darwin "
   text: "AlphaZero for trading strategies."
-  tagline: "Evolutionary strategy search at millions of backtests per second — mutate and cross JSON strategy specs to brute-force alpha across the indicator space. The search is data, not code — deterministic and byte-identical across ten languages."
+  tagline: "Evolutionary strategy search at hundreds of thousands of backtests per second — mutate and cross JSON strategy specs to brute-force alpha across the indicator space. The search is data, not code — deterministic and byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Darwin
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -26,14 +28,14 @@ features:
     title: The genome is JSON
     details: A population of StrategySpec genomes — the same spec wickra-backtest runs — is evolved with genetic operators, mutation and crossover, over the indicator search space. Because the genome is data, the exact same search crosses the C ABI and WASM unchanged.
   - icon: ⚡
-    title: Millions of backtests per second
-    details: "Each candidate is scored by the O(1)-per-tick wickra-backtest engine, so the evolutionary loop sustains a very high backtests-per-second rate — orders of magnitude faster than pandas-based tooling."
+    title: Up to 448 000 backtests per second
+    details: "Each candidate is scored by the O(1)-per-tick wickra-backtest engine. Measured: about 122 000 backtests a second for 16 genomes on 3 symbols, about 448 000 for 256 genomes on 10."
   - icon: 📈
     title: The whole indicator space
     details: "The search space ranges over the 495 indicators the backtest registry resolves and their parameter ranges, so evolution explores real strategies, not toy signals."
   - icon: 🌐
     title: Ten languages, one search
-    details: "The core is a JSON-over-C-ABI data API (Darwin::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language runs the same evolution."
+    details: "An evolution is two JSON commands, set_spec and evolve; best returns the leader. Each of the ten bindings hands them to the one Darwin::command_json in the Rust core."
   - icon: 🎲
     title: Seeded and reproducible
     details: "A fixed portable PRNG drives mutation and crossover, so a given seed produces the byte-identical report — the same winners, the same fitness, every run and every platform."
@@ -46,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-darwin' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-darwin' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-darwin' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-darwin-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-darwin-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-darwin/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Darwin' },
@@ -140,8 +142,8 @@ a C ABI for C, C++, C#, Go, Java and R.
 
 ## Run it from any language
 
-Construct a `Darwin` from the JSON spec, then drive it with
-`command(json) -> json`. A given seed produces the same ranked survivors in every
+A `Darwin` handle keeps the evolution spec; the `evolve` command brings the candle data
+and answers with the ranked survivors. The seed in the spec fixes them, whatever the
 binding.
 
 <InstallTabs :tabs="snippetTabs" />
@@ -153,5 +155,8 @@ candidate is scored by [`wickra-backtest`](https://github.com/wickra-lib/wickra-
 over the 495 indicators its registry resolves from [`wickra-core`](https://github.com/wickra-lib/wickra),
 so an evolved strategy sees exactly the same numbers a live chart would.
 
-> Wickra Darwin is a software library, not a trading system, and comes with no
-> warranty — an evolved strategy is not financial advice. Use at your own risk.
+A few core indicators have no gene of their own —
+[why the registry leaves them out](https://backtest.wickra.org/#what-the-indicator-registry-carries).
+
+> A strategy that won the search fitted the past best; that is all a fitness score says.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
